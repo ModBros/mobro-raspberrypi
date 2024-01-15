@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+## WIP - Unreleased
+
+### Added
+
+* overclocking for Pi Zero 2
+
 ## [v12.3](https://github.com/ModBros/mobro-raspberrypi/compare/v12.2...v12.3) - 2021-11-17
 
 ### Added

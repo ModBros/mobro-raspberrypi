@@ -179,6 +179,15 @@ function getAllScreensavers(): array
 
 function getOverClocks(): array
 {
+    if (isPiZero2()) {
+        return array(
+            'none' => 'None',
+            'modest' => 'Modest: 1100MHz ARM, 400MHz core, 450MHz SDRAM, 0 overvolt',
+            'medium' => 'Medium: 1200MHz ARM, 450MHz core, 450MHz SDRAM, 2 overvolt',
+            'high' => 'High: 1300Hz ARM, 500Mhz core, 500MHz SDRAM, 6 overvolt',
+            'turbo' => 'Turbo: 1400Hz ARM, 500MHz core, 500MHz SDRAM, 6 overvolt'
+        );
+    }
     if (isPiZero1()) {
         return array(
             'none' => 'None',
@@ -242,7 +251,7 @@ function isPiZero1(): bool
 
 function isPiZero2(): bool
 {
-    return shell_exec('grep -c "^Raspberry Pi Zero 2 Rev .*$" /proc/device-tree/model') > 0;
+    return shell_exec('grep -c "^Raspberry Pi Zero 2 .*$" /proc/device-tree/model') > 0;
 }
 
 function isPiOne(): bool
@@ -264,5 +273,5 @@ function isPiFour(): bool
 
 function overclockSupported(): bool
 {
-    return isPiZero1() || isPiOne() || isPiTwo();
+    return isPiZero2() || isPiZero1() || isPiOne() || isPiTwo();
 }

@@ -89,18 +89,23 @@ is_pione() {
 }
 
 is_pitwo() {
-   grep -q "^Revision\s*:\s*[ 123][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]04[0-9a-fA-F]$" /proc/cpuinfo
-   return $?
+    grep -q "^Revision\s*:\s*[ 123][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]04[0-9a-fA-F]$" /proc/cpuinfo
+    return $?
 }
 
 is_pizero() {
-   grep -q "^Revision\s*:\s*[ 123][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]0[9cC][0-9a-fA-F]$" /proc/cpuinfo
-   return $?
+    grep -q "^Revision\s*:\s*[ 123][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]0[9cC][0-9a-fA-F]$" /proc/cpuinfo
+    return $?
+}
+
+is_pizero2(){
+    grep -q "^Raspberry Pi Zero 2 .*$" /proc/device-tree/model
+    return $?
 }
 
 is_pifour() {
-   grep -q "^Revision\s*:\s*[ 123][0-9a-fA-F][0-9a-fA-F]3[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]$" /proc/cpuinfo
-   return $?
+    grep -q "^Revision\s*:\s*[ 123][0-9a-fA-F][0-9a-fA-F]3[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]$" /proc/cpuinfo
+    return $?
 }
 
 set_config_var() {
@@ -191,18 +196,27 @@ overclock() {
             if is_pione; then
                 log "configuration" "applying 'Modest' overclock on Pi 1"
                 set_overclock 800 250 400 0
+            elif is_pizero2; then
+                log "configuration" "applying 'Modest' overclock on Pi Zero 2 W"
+                set_overclock 1100 400 450 0
             fi
             ;;
         medium)
             if is_pione; then
                 log "configuration" "applying 'Medium' overclock on Pi 1"
                 set_overclock 900 250 450 2
+            elif is_pizero2; then
+                log "configuration" "applying 'Medium' overclock on Pi Zero 2 W"
+                set_overclock 1200 450 450 2
             fi
             ;;
         high)
             if is_pizero; then
                 log "configuration" "applying 'High' overclock on Pi Zero"
                 set_overclock 1050 450 450 6
+            elif is_pizero2; then
+                log "configuration" "applying 'High' overclock on Pi Zero 2 W"
+                set_overclock 1300 500 500 6
             elif is_pione; then
                 log "configuration" "applying 'High' overclock on Pi 1"
                 set_overclock 950 250 450 6
@@ -215,6 +229,9 @@ overclock() {
             if is_pizero; then
                 log "configuration" "applying 'Turbo' overclock on Pi Zero"
                 set_overclock 1100 500 500 6
+            elif is_pizero2; then
+                log "configuration" "applying 'Turbo' overclock on Pi Zero 2 W"
+                set_overclock 1400 500 500 6
             elif is_pione; then
                 log "configuration" "applying 'Turbo' overclock on Pi 1"
                 set_overclock 1000 500 600 6
