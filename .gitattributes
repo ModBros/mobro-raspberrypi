@@ -1,0 +1,6 @@
+# Everything in this repo ends up on a Pi: keep text files LF, even when edited on Windows.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary

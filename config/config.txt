@@ -1,2 +1,0 @@
-dtoverlay=disable-bt
-disable_splash=1
