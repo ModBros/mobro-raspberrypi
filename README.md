@@ -17,7 +17,7 @@ The Raspberry Pi image turns a Raspberry Pi into a client for the [MoBro](https:
 
 ## Rewrite status
 
-The plan, scope and open questions are in [PLAN.md](./PLAN.md). The decisions behind the rewrite are in [docs/decisions](./docs/decisions/README.md).
+The rewrite is planned with [OpenSpec](./openspec/): specs and changes, with the decisions and their reasons in each change's design. The changes still to come are in the [roadmap](./docs/roadmap.md).
 
 Planned for 2.0.0:
 - Raspberry Pi OS (Trixie), 64-bit

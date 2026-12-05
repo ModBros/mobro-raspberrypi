@@ -1,0 +1,44 @@
+schema: spec-driven
+
+context: |
+  MoBro Raspberry Pi image, 2.x rewrite: a kiosk that finds the MoBro desktop app on the LAN (port 42100) and shows it fullscreen.
+  Binding foundations (reasons and rejected alternatives: base-image design.md, "Foundations"; archived under openspec/changes/archive/ once done):
+  - Raspberry Pi OS Trixie arm64. Boards: Pi 3/3+, Zero 2 W, Pi 4/400, Pi 5/500, matching CMs. The Zero 2 W (512 MB) is the lowest target.
+  - Image built with rpi-image-gen on a native arm64 host, with one build command. Updates are by reflashing only.
+  - Permanently read-only root with a RAM overlay. The config file on the FAT boot partition is the single source of truth, applied on every boot. ext4 /data for state.
+  - One Go daemon, mobrod, unprivileged (user mobro, no capabilities). Privileged work only through a boot-time root oneshot or narrowly scoped polkit rules / helper units. No sudo for services.
+  - labwc + Chromium kiosk as its own user, kiosk, controlled by mobrod over the DevTools Protocol on localhost.
+  - The contract with the MoBro desktop app (/discover, the kiosk URL) must not break older app versions. The version is always MAJOR.MINOR.PATCH (starting at 2.0.0, tags v2.0.0): the app recognises the 2.x line by that three-part form.
+  A change that revisits a foundation says so in its proposal and gives the new decision and reasons in its design. Decisions live in design.md; there are no separate decision records.
+  Open questions (Q<step>.<n>, numbered as in PLAN.md at commit 6cf3c6f) and the changes still to come are in docs/roadmap.md. Ask the maintainer instead of deciding them silently.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
